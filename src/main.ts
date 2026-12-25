@@ -13,6 +13,7 @@ const settings = readSettings(new URLSearchParams(location.search))
 let money = currency(settings.lang)
 let interval: number | undefined
 let feedback: number | undefined
+let copyRequest = 0
 
 participants.value = String(settings.participants)
 rate.value = String(settings.rate)
@@ -51,6 +52,9 @@ function render() {
   const url = new URL(location.href)
   url.search = shareSettings(settings).toString()
   if (url.href !== location.href) history.replaceState(null, '', url)
+  // A pending clipboard result belongs to the previous view.
+  copyRequest++
+  clearTimeout(feedback)
   byId('shareText').textContent = text.share
 }
 
@@ -96,13 +100,18 @@ byId('theme').onclick = () => {
 }
 byId('share').onclick = async () => {
   const text = messages[settings.lang]
+  const request = ++copyRequest
   clearTimeout(feedback)
+  byId('shareText').textContent = text.share
+  let message: string
   try {
     await navigator.clipboard.writeText(location.href)
-    byId('shareText').textContent = text.copied
+    message = text.copied
   } catch {
-    byId('shareText').textContent = text.manual
+    message = text.manual
   }
+  if (request !== copyRequest) return
+  byId('shareText').textContent = message
   feedback = window.setTimeout(() => {
     byId('shareText').textContent = messages[settings.lang].share
   }, 2500)

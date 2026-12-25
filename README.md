@@ -7,12 +7,20 @@ Use Node.js 22.12 or later in the Node 22 series and npm. From the repository ro
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start Vite and open the local URL it prints in your browser. |
+| `npm run dev` | Start Vite. Open the printed local URL in your browser. |
 | `npm test` | Run the unit tests with Node’s built-in runner. This works before `npm ci`. |
 | `npm run build` | Type-check the project and build the static site in `dist/`. |
 | `npm run preview` | Serve the production build locally for inspection. |
 
 Any static web server can serve the contents of `dist/`. The application runs entirely in the browser.
+
+### Browser checks
+
+After `npm ci`, check the page with `npm run dev`. Repeat after `npm run build` using `npm run preview` to check the files in `dist/`.
+
+1. Use Tab to reach the language selector, theme button, timer controls, participant count, hourly rate and copy button. Check that focus stays visible. Use arrow keys to change language and Space or Enter to switch themes, start, pause, reset and copy the link.
+2. At 320 CSS pixels wide, try both languages and themes. Check the running cost and clock, then pause and enter invalid values in both fields. All controls and errors should fit without horizontal scrolling.
+3. If the browser prompts for clipboard access, change the language before completing the copy. A delayed response should leave the new language in place. When copying twice, only the latest request should update the label.
 
 ## Measuring a meeting
 
