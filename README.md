@@ -8,7 +8,7 @@ Use Node.js 22.12 or later in the Node 22 series and npm. From the repository ro
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start Vite and open the local URL it prints in your browser. |
-| `npm test` | Run the Vitest unit tests once. |
+| `npm test` | Run the unit tests with Node’s built-in runner. This works before `npm ci`. |
 | `npm run build` | Type-check the project and build the static site in `dist/`. |
 | `npm run preview` | Serve the production build locally for inspection. |
 

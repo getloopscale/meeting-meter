@@ -1,15 +1,16 @@
-import { expect, it } from 'vitest'
-import { calculateCost } from './cost'
+import assert from 'node:assert/strict'
+import { it } from 'node:test'
+import { calculateCost } from './cost.ts'
 
 it('calculates 120 for four participants at 60 for thirty minutes', () => {
-  expect(calculateCost(4, 60, 1800)).toBe(120)
+  assert.equal(calculateCost(4, 60, 1800), 120)
 })
 
 it('returns zero before the meeting starts', () => {
-  expect(calculateCost(4, 60, 0)).toBe(0)
+  assert.equal(calculateCost(4, 60, 0), 0)
 })
 
 it('supports free meetings and fractional seconds without rounding', () => {
-  expect(calculateCost(4, 0, 1800)).toBe(0)
-  expect(calculateCost(1, 22.5, 0.5)).toBeCloseTo(0.003125, 6)
+  assert.equal(calculateCost(4, 0, 1800), 0)
+  assert.equal(calculateCost(1, 22.5, 0.5), 0.003125)
 })
