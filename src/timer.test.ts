@@ -29,3 +29,11 @@ for (const state of ['running', 'paused']) {
     assert.equal(timer.elapsed(3000), 0)
   })
 }
+
+it('reports paused after a zero-length run', () => {
+  const timer = new MeetingTimer()
+  timer.start(1000)
+  timer.pause(1000)
+  assert.equal(timer.status, 'paused')
+  assert.equal(timer.elapsed(2000), 0)
+})
